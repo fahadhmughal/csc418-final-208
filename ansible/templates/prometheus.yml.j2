@@ -1,0 +1,13 @@
+global:
+  scrape_interval: {{ scrape_interval }}
+  evaluation_interval: {{ scrape_interval }}
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+{% for job in scrape_targets %}
+  - job_name: "{{ job.name }}"
+    static_configs:
+      - targets: ["{{ job.target }}"]
+{% endfor %}
